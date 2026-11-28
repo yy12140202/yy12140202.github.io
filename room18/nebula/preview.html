@@ -112,18 +112,18 @@
   ];
 
   const tree = document.getElementById('tree');
-  let idx = 0;
 
-  // 顶部星星（第 1 张）
-  const star = document.createElement('div');
-  star.className = 'star-wrap';
-  star.style.left = '50%';
-  star.style.top = rows[0].y + '%';
-  star.innerHTML = `
-    <div class="halo"></div>
-    <div class="star-frame"><div class="inner"><img src="photos/01.jpg" alt=""></div></div>`;
-  tree.appendChild(star);
-  idx = 1;
+  // 第 1 张：普通相框，金色（不再用星星造型）
+  const first = document.createElement('div');
+  first.className = 'card gold';
+  first.style.left = '50%';
+  first.style.top = rows[0].y + '%';
+  first.style.width = '84px';
+  first.style.height = '108px';
+  first.style.setProperty('--r', '-1.4deg');
+  first.innerHTML = `<img src="photos/01.jpg" alt=""><span class="no">01</span>`;
+  tree.appendChild(first);
+  let idx = 1;
 
   rows.slice(1).forEach((row) => {
     const n = row.n;
