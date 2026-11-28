@@ -25,6 +25,7 @@
   .card{
     position:absolute; transform:translate(-50%,-50%) rotate(var(--r,0deg));
     border-radius:6px; padding:7px 7px 20px; overflow:hidden;
+    background:linear-gradient(160deg,#12794a,#0a5632);
     box-shadow:0 12px 30px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.35);
   }
   .card img{ display:block; width:100%; height:100%; object-fit:cover; border-radius:3px; }
@@ -50,7 +51,7 @@
   /* 顶部星星框 */
   .star-wrap{
     position:absolute; transform:translate(-50%,-50%);
-    width:132px; height:132px; display:grid; place-items:center;
+    width:112px; height:112px; display:grid; place-items:center;
     filter:drop-shadow(0 0 26px rgba(255,213,118,.75)) drop-shadow(0 0 60px rgba(255,178,64,.45));
   }
   .star-wrap .halo{
@@ -63,7 +64,7 @@
     background:linear-gradient(160deg,#ffe9b0,#e3ab4a 52%,#b07a24);
   }
   .star-frame .inner{
-    width:78%; height:78%; transform:translateY(6%);
+    width:86%; height:86%; transform:translateY(4%);
     clip-path:polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
     overflow:hidden; background:#111;
   }
@@ -140,7 +141,7 @@
       card.style.setProperty('--r', ((i % 2 ? 1 : -1) * (1.2 + Math.random() * 2.6)).toFixed(2) + 'deg');
       idx++;
       // 目前手上 20 张，剩下的位置先留空占位
-      const AVAIL = 20;
+      const AVAIL = 24;
       if (idx <= AVAIL) {
         card.innerHTML = `<img src="photos/${String(((idx - 2) % AVAIL) + 1).padStart(2,'0')}.jpg" alt=""><span class="no">${String(idx).padStart(2,'0')}</span>`;
       } else {
