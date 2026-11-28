@@ -52,8 +52,12 @@ function loop() {
       const want = up <= 1 ? 'fist' : up >= 4 ? 'palm' : null;
       if (want && want !== state.hold) { state.hold = want; state.holdAt = t; }
       if (want && want === state.hold && t - state.holdAt > 420) {
-        if (want === 'fist' && window.__nebGo) window.__nebGo('tree');
-        if (want === 'palm' && window.__nebGo) window.__nebGo('nebula');
+        const btn = document.getElementById('btn-tree');
+        if (btn) {
+          const isTree = btn.textContent.includes('散开');   // 已经在树形态
+          if (want === 'fist' && !isTree) btn.click();
+          if (want === 'palm' && isTree) btn.click();
+        }
         setTip(`● 手势已开启 · ${want === 'fist' ? '握拳合树' : '张手散开'}`, 'on');
         state.hold = null;
       } else {
