@@ -41,7 +41,7 @@
   .g-deep{  background:linear-gradient(160deg,#0b5a34,#084327); color:#c9f2d8; }
   .g-mid{   background:linear-gradient(160deg,#15874c,#0c5f36); color:#d8f7e3; }
   .g-light{ background:linear-gradient(160deg,#2aa563,#15804a); color:#e6fff0; }
-  .r-accent{ background:linear-gradient(160deg,#d4343f,#961c28); color:#ffe2e4; }
+  .r-accent{ background:linear-gradient(160deg,#d4343f,#961c28); color:#ffe2e4; box-shadow:0 12px 30px rgba(0,0,0,.55), 0 0 22px rgba(255,86,96,.42), inset 0 1px 0 rgba(255,255,255,.4); }
   .g-top{   background:linear-gradient(160deg,#24a05e,#17764a); color:#e8fff1; }
   .r-accent2{ background:linear-gradient(160deg,#e13b45,#a51f2b); color:#ffe6e8; }
   .gold{    background:linear-gradient(160deg,#f2d088,#c99a3c); color:#5c3f10; }
@@ -104,10 +104,10 @@
   const rows = [
     { y: 6,  w: 0,   h: 0,   cls: 'star' },
     { y: 22, w: 74,  h: 96,  cls: ['g-top','g-top','g-top'], n: 3, spread: 30 },
-    { y: 38, w: 78,  h: 100, cls: ['g-top','r-accent','r-accent','g-top'], n: 4, spread: 48 },
-    { y: 55, w: 84,  h: 108, cls: ['r-accent','g-light','r-accent2','g-light','r-accent'], n: 5, spread: 64 },
-    { y: 72, w: 88,  h: 112, cls: ['g-mid','r-accent','g-mid','r-accent','g-mid'], n: 5, spread: 80 },
-    { y: 89, w: 92,  h: 116, cls: ['r-accent','g-deep','r-accent2','g-deep','r-accent','g-deep'], n: 6, spread: 94 }
+    { y: 38, w: 78,  h: 100, cls: ['g-top','g-top','g-top','g-top'], n: 4, spread: 48 },
+    { y: 55, w: 84,  h: 108, cls: ['g-light','r-accent','g-light','r-accent2','g-light'], n: 5, spread: 64 },
+    { y: 72, w: 88,  h: 112, cls: ['g-mid','r-accent','g-mid','r-accent2','g-mid'], n: 5, spread: 80 },
+    { y: 89, w: 92,  h: 116, cls: ['g-deep','r-accent','g-deep','g-deep','r-accent2','g-deep'], n: 6, spread: 94 }
   ];
 
   const tree = document.getElementById('tree');
