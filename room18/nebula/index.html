@@ -49,6 +49,10 @@
   .tip{ position:fixed; left:0; right:0; bottom:calc(env(safe-area-inset-bottom) + 86px);
         text-align:center; font-size:11px; letter-spacing:.14em; opacity:.36; pointer-events:none;
         transition:opacity .8s ease; text-shadow:0 2px 12px rgba(0,0,0,.9); }
+.gest-tip{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:9;font-size:12px;letter-spacing:.06em;color:rgba(233,226,255,.62);pointer-events:none;text-align:center;max-width:84vw}
+.gest-tip.on{color:#9ff0c4}
+.gest-tip.warn{color:#ffc48a}
+.gest-tip.wait{color:rgba(233,226,255,.9)}
 </style>
 </head>
 <body>
@@ -62,7 +66,9 @@
 <div class="tip" id="tip">拖动转一圈 · 点照片放大</div>
 
 <div class="bar">
+  <button id="btn-gest">✋ 手势</button>
   <button id="btn-tree">聚成圣诞树</button>
+  <div id="gest-tip" class="gest-tip"></div>
   <button id="btn-fire">放烟花</button>
 </div>
 
@@ -358,6 +364,14 @@ btnTree.addEventListener('click', () => {
   state.mode = state.mode === 'tree' ? 'nebula' : 'tree';
   btnTree.classList.toggle('on', state.mode === 'tree');
   btnTree.textContent = state.mode === 'tree' ? '散开' : '聚成圣诞树';
+
+/* 手势模块调用：切形态 / 转视角 */
+window.__nebGo = (mode) => {
+  state.mode = mode;
+  btnTree.classList.toggle('on', mode === 'tree');
+  btnTree.textContent = mode === 'tree' ? '散开' : '聚成圣诞树';
+};
+window.__nebRotate = (dy) => { state.velY += dy; };
   hideTip();
 });
 
@@ -483,6 +497,14 @@ addEventListener('resize', () => {
   renderer.setSize(innerWidth, innerHeight, false);
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 });
+</script>
+<script type="module">
+  import { startGesture, stopGesture, isRunning } from './gesture.js';
+  const g = document.getElementById('btn-gest');
+  g.addEventListener('click', async () => {
+    if (isRunning()) { await stopGesture(); g.classList.remove('on'); g.textContent = '✋ 手势'; }
+    else { const ok = await startGesture(); g.classList.toggle('on', ok); g.textContent = ok ? '✋ 手势·开' : '✋ 手势'; }
+  });
 </script>
 </body>
 </html>
