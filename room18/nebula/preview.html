@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>圣诞树边框预览</title>
+<style>
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ height:100%; }
+  body{
+    background:
+      radial-gradient(70% 50% at 20% 8%, rgba(96,58,168,.55), rgba(96,58,168,0) 62%),
+      radial-gradient(60% 45% at 86% 20%, rgba(28,92,152,.48), rgba(28,92,152,0) 64%),
+      radial-gradient(80% 60% at 50% 106%, rgba(126,44,96,.45), rgba(126,44,96,0) 62%),
+      linear-gradient(180deg,#050a1c 0%,#04050f 58%,#020309 100%);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    color:#efeaff; overflow:hidden;
+  }
+  .stars{ position:fixed; inset:0; pointer-events:none; }
+  .stars i{ position:absolute; background:#fff; border-radius:50%; box-shadow:0 0 6px rgba(190,210,255,.9); }
+
+  .stage{ position:relative; width:100%; height:100vh; display:grid; place-items:center; }
+  .tree{ position:relative; width:min(88vw, 560px); height:min(90vh, 720px); }
+
+  .card{
+    position:absolute; transform:translate(-50%,-50%) rotate(var(--r,0deg));
+    border-radius:6px; padding:7px 7px 20px; overflow:hidden;
+    box-shadow:0 12px 30px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .card img{ display:block; width:100%; height:100%; object-fit:cover; border-radius:3px; }
+  .card .no{
+    position:absolute; left:0; right:0; bottom:5px; text-align:center;
+    font-size:9px; letter-spacing:.16em; font-weight:600;
+  }
+  .card::after{ /* 相纸反光 */
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(135deg, rgba(255,255,255,.32), rgba(255,255,255,0) 42%, rgba(0,0,0,.12));
+  }
+
+  /* 配色：底部深绿 → 中间绿夹红 → 上部暖金 → 顶部金 */
+  .g-deep{  background:linear-gradient(160deg,#0b5a34,#084327); color:#c9f2d8; }
+  .g-mid{   background:linear-gradient(160deg,#15874c,#0c5f36); color:#d8f7e3; }
+  .g-light{ background:linear-gradient(160deg,#2aa563,#15804a); color:#e6fff0; }
+  .r-accent{ background:linear-gradient(160deg,#d4343f,#961c28); color:#ffe2e4; }
+  .gold{    background:linear-gradient(160deg,#f2d088,#c99a3c); color:#5c3f10; }
+  .ivory{   background:linear-gradient(160deg,#f6ecd6,#dcc9a3); color:#6b5326; }
+
+  /* 顶部星星框 */
+  .star-wrap{
+    position:absolute; transform:translate(-50%,-50%);
+    width:132px; height:132px; display:grid; place-items:center;
+    filter:drop-shadow(0 0 26px rgba(255,213,118,.75)) drop-shadow(0 0 60px rgba(255,178,64,.45));
+  }
+  .star-wrap .halo{
+    position:absolute; inset:-40px; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,206,120,.42), rgba(255,206,120,0) 68%);
+  }
+  .star-frame{
+    position:relative; width:100%; height:100%;
+    clip-path:polygon(50% 0%,61% 16%,80% 9%,82% 29%,100% 34%,90% 51%,100% 68%,82% 73%,80% 93%,61% 86%,50% 100%,39% 86%,20% 93%,18% 73%,0% 68%,10% 51%,0% 34%,18% 29%,20% 9%,39% 16%);
+    background:linear-gradient(160deg,#ffe6a6,#e0ab48 55%,#b57f26);
+    padding:11px;
+  }
+  .star-frame .inner{
+    width:100%; height:100%; border-radius:2px; overflow:hidden;
+    clip-path:polygon(50% 4%,60% 20%,79% 14%,80% 33%,96% 38%,87% 53%,96% 68%,80% 72%,79% 91%,60% 84%,50% 96%,40% 84%,21% 91%,20% 72%,4% 68%,13% 53%,4% 38%,20% 33%,21% 14%,40% 20%);
+    background:#111;
+  }
+  .star-frame .inner img{ width:100%; height:100%; object-fit:cover; }
+
+  .cap{ position:absolute; left:0; right:0; bottom:16px; text-align:center; font-size:11px; letter-spacing:.18em; opacity:.5; }
+  .legend{ position:fixed; left:16px; bottom:16px; font-size:11px; line-height:1.9; opacity:.62; letter-spacing:.06em; }
+  .legend b{ display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; vertical-align:-1px; }
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+
+<div class="stage">
+  <div class="tree" id="tree"></div>
+  <div class="cap">树顶：金色星星框 · 照片嵌在星里</div>
+</div>
+
+<div class="legend">
+  <div><b style="background:#084327"></b>树底 · 深松绿</div>
+  <div><b style="background:#15874c"></b>树身 · 亮绿</div>
+  <div><b style="background:#d4343f"></b>点缀 · 圣诞红</div>
+  <div><b style="background:#f2d088"></b>靠顶 · 暖金</div>
+  <div><b style="background:#ffe6a6"></b>树顶 · 金星</div>
+</div>
+
+<script>
+  // 星空点点
+  const sk = document.getElementById('stars');
+  for (let i = 0; i < 160; i++) {
+    const s = document.createElement('i');
+    const r = Math.random() * 2 + 0.6;
+    s.style.cssText = `width:${r}px;height:${r}px;left:${Math.random()*100}%;top:${Math.random()*100}%;opacity:${0.25+Math.random()*0.75}`;
+    sk.appendChild(s);
+  }
+
+  // 24 张：1（星）+ 3 + 4 + 5 + 5 + 6
+  const rows = [
+    { y: 6,  w: 0,   h: 0,   cls: 'star' },
+    { y: 22, w: 74,  h: 96,  cls: ['ivory','gold','ivory'], n: 3, spread: 30 },
+    { y: 38, w: 78,  h: 100, cls: ['gold','r-accent','ivory','gold'], n: 4, spread: 48 },
+    { y: 55, w: 84,  h: 108, cls: ['g-light','r-accent','g-light','g-mid','g-light'], n: 5, spread: 64 },
+    { y: 72, w: 88,  h: 112, cls: ['g-mid','g-light','r-accent','g-mid','g-light'], n: 5, spread: 80 },
+    { y: 89, w: 92,  h: 116, cls: ['g-deep','g-mid','g-deep','r-accent','g-mid','g-deep'], n: 6, spread: 94 }
+  ];
+
+  const tree = document.getElementById('tree');
+  let idx = 0;
+
+  // 顶部星星（第 1 张）
+  const star = document.createElement('div');
+  star.className = 'star-wrap';
+  star.style.left = '50%';
+  star.style.top = rows[0].y + '%';
+  star.innerHTML = `
+    <div class="halo"></div>
+    <div class="star-frame"><div class="inner"><img src="photos/24.jpg" alt=""></div></div>`;
+  tree.appendChild(star);
+  idx = 1;
+
+  rows.slice(1).forEach((row) => {
+    const n = row.n;
+    for (let i = 0; i < n; i++) {
+      const t = n === 1 ? 0.5 : i / (n - 1);
+      // 每行左右铺开，行越往下越宽
+      const spread = row.spread;
+      const left = 50 - spread / 2 + t * spread;
+      const card = document.createElement('div');
+      card.className = 'card ' + row.cls[i % row.cls.length];
+      card.style.left = left + '%';
+      card.style.top = (row.y + (i % 2 ? 1.2 : -1.2)) + '%';
+      card.style.width = row.w + 'px';
+      card.style.height = row.h + 'px';
+      card.style.setProperty('--r', ((i % 2 ? 1 : -1) * (1.2 + Math.random() * 2.6)).toFixed(2) + 'deg');
+      idx++;
+      card.innerHTML = `<img src="photos/${String(((idx - 2) % 24) + 1).padStart(2,'0')}.jpg" alt=""><span class="no">${String(idx).padStart(2,'0')}</span>`;
+      tree.appendChild(card);
+    }
+  });
+</script>
+</body>
+</html>
