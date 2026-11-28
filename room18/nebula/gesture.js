@@ -13,14 +13,19 @@ function setTip(text, tone = '') {
   el.className = 'gest-tip ' + tone;
 }
 
-/* 手指是否伸直：指尖比第二关节更远离手腕 */
+/* 手指是否伸直：按手掌大小归一化，远近/角度都不影响 */
 function fingersUp(lm) {
   const d = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const palm = d(lm[0], lm[9]) || 0.0001;          // 手腕 → 中指根，作为尺度
   const pairs = [[8, 6], [12, 10], [16, 14], [20, 18]];
   let n = 0;
-  for (const [tip, pip] of pairs) if (d(lm[tip], lm[0]) > d(lm[pip], lm[0]) * 1.15) n++;
-  const thumb = d(lm[4], lm[0]) > d(lm[2], lm[0]) * 1.2 ? 1 : 0;
-  return n + thumb;
+  for (const [tip, pip] of pairs) {
+    const ext = (d(lm[tip], lm[0]) - d(lm[pip], lm[0])) / palm;
+    if (ext > 0.28) n++;
+  }
+  const thumbExt = (d(lm[4], lm[0]) - d(lm[2], lm[0])) / palm;
+  if (thumbExt > 0.34) n++;
+  return n;
 }
 
 function palmCenter(lm) {
@@ -49,9 +54,9 @@ function loop() {
       state.lastX = c.x;
 
       // 手势判定（连续 5 帧一致才触发，防抖）
-      const want = up <= 1 ? 'fist' : up >= 4 ? 'palm' : null;
+      const want = up <= 2 ? 'fist' : up >= 3 ? 'palm' : null;
       if (want && want !== state.hold) { state.hold = want; state.holdAt = t; }
-      if (want && want === state.hold && t - state.holdAt > 420) {
+      if (want && want === state.hold && t - state.holdAt > 350) {
         const btn = document.getElementById('btn-tree');
         if (btn) {
           const isTree = btn.textContent.includes('散开');   // 已经在树形态
@@ -61,7 +66,7 @@ function loop() {
         setTip(`● 手势已开启 · ${want === 'fist' ? '握拳合树' : '张手散开'}`, 'on');
         state.hold = null;
       } else {
-        setTip('● 手势已开启 · ' + TIP, 'on');
+        setTip('● 手势已开启 · 识别到 ' + up + ' 根手指 · ' + TIP, 'on');
       }
     } else {
       setTip('● 手势已开启 · 把手掌放进画面里', 'on');
