@@ -140,10 +140,9 @@
       card.style.height = row.h + 'px';
       card.style.setProperty('--r', ((i % 2 ? 1 : -1) * (1.2 + Math.random() * 2.6)).toFixed(2) + 'deg');
       idx++;
-      // 目前手上 20 张，剩下的位置先留空占位
       const AVAIL = 24;
       if (idx <= AVAIL) {
-        card.innerHTML = `<img src="photos/${String(((idx - 2) % AVAIL) + 1).padStart(2,'0')}.jpg" alt=""><span class="no">${String(idx).padStart(2,'0')}</span>`;
+        card.innerHTML = `<img src="photos/${String(((idx - 1) % AVAIL) + 1).padStart(2,'0')}.jpg" alt=""><span class="no">${String(idx).padStart(2,'0')}</span>`;
       } else {
         card.classList.add('pending');
         card.innerHTML = `<span class="plus">+</span><span class="no">${String(idx).padStart(2,'0')}</span>`;
