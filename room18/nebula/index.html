@@ -256,7 +256,7 @@ for (let i = 0; i < N; i++) {
   treePos.push(treeSlots[i % treeSlots.length].clone());
 
   /* 只保留画面内的小角度倾斜，避免卡片侧过去变成一条缝 */
-  tilts.push(new THREE.Euler(0, 0, (Math.random() - 0.5) * 0.22));
+  tilts.push(new THREE.Euler(0, 0, (Math.random() - 0.5) * 0.052));
 }
 
 let loaded = 0;
@@ -443,17 +443,9 @@ function tick() {
     }
     m.position.lerp(p, Math.min(1, dt * 4));
 
-    if (k > 0.02) {
-      tmpV.set(m.position.x, 0, m.position.z);
-      if (tmpV.lengthSq() > 0.0001) {
-        m.lookAt(m.position.clone().add(tmpV.normalize()));
-        m.rotateZ(Math.sin(t * 0.5 + m.userData.phase) * 0.05);
-        m.rotateX(-0.1);
-      }
-    } else {
-      tmpQ.setFromEuler(tilts[m.userData.i]);
-      m.quaternion.slerp(tmpQ, Math.min(1, dt * 3));
-    }
+    /* 树形态 / 星云态都正面朝镜头，只保留 ±1.5° 微旋，不再朝外翻转 */
+    tmpQ.setFromEuler(tilts[m.userData.i]);
+    m.quaternion.slerp(tmpQ, Math.min(1, dt * 3));
     const s = m.userData.base * (1 - k * 0.3);
     m.scale.lerp(tmpV.set(s, s, s), Math.min(1, dt * 4));
     if (m.userData.glow) m.userData.glow.material.opacity = 0.34 * (1 - k * 0.55);
