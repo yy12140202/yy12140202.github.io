@@ -219,7 +219,7 @@ const treeSlots = [];
 TREE_ROWS.forEach((row) => {
   for (let i = 0; i < row.n; i++) {
     const t = row.n === 1 ? 0.5 : i / (row.n - 1);
-    treeSlots.push(new THREE.Vector3(-row.w / 2 + t * row.w, row.y, 0));
+    treeSlots.push(new THREE.Vector3(-row.w / 2 + t * row.w, row.y + (Math.random() - 0.5) * 0.34, 0));
   }
 });
 
@@ -256,7 +256,7 @@ for (let i = 0; i < N; i++) {
   treePos.push(treeSlots[i % treeSlots.length].clone());
 
   /* 只保留画面内的小角度倾斜，避免卡片侧过去变成一条缝 */
-  tilts.push(new THREE.Euler(0, 0, (Math.random() - 0.5) * 0.052));
+  tilts.push(new THREE.Euler(0, 0, (Math.random() - 0.5) * 0.105));
 }
 
 let loaded = 0;
