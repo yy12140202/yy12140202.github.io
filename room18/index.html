@@ -2230,5 +2230,17 @@ const ACT = {
 window.__room = { CONFIG, LAYOUT, ACT, root: document.documentElement };
 </script>
 <a id="room18-tree-link" href="./tree/" style="position:fixed;right:14px;bottom:14px;z-index:9999;padding:10px 14px;border-radius:999px;background:rgba(30,22,16,.72);color:#f3e2c4;font:13px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.08em;text-decoration:none;backdrop-filter:blur(8px);border:1px solid rgba(255,214,160,.28)">转头看看 🎄</a>
+<script id="nb-fix">
+/* ① 删掉照片墙 ② 桌上的信换成玉桂狗本子 */
+(() => {
+  const css = document.createElement('style');
+  css.textContent = '.wallshots{display:none !important}'
+    + '.slot.letter{background:url("assets/notebook.webp") center/contain no-repeat !important;box-shadow:none !important}'
+    + '.slot.letter > i, .slot.letter::after{display:none !important}'
+    + '.ig-letter{background:url("assets/notebook.webp") center/contain no-repeat !important;box-shadow:none !important}'
+    + '.ig-letter > i{display:none !important}';
+  document.head.appendChild(css);
+})();
+</script>
 </body>
 </html>
