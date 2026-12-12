@@ -2229,7 +2229,7 @@ const ACT = {
 };
 window.__room = { CONFIG, LAYOUT, ACT, root: document.documentElement };
 </script>
-<a id="room18-tree-link" href="./tree/" style="position:fixed;right:14px;bottom:14px;z-index:9999;padding:10px 14px;border-radius:999px;background:rgba(30,22,16,.72);color:#f3e2c4;font:13px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.08em;text-decoration:none;backdrop-filter:blur(8px);border:1px solid rgba(255,214,160,.28)">转头看看 🎄</a>
+
 <script id="nb-fix">
 /* ① 删掉照片墙 ② 桌上的信换成玉桂狗本子 */
 (() => {
@@ -2240,6 +2240,29 @@ window.__room = { CONFIG, LAYOUT, ACT, root: document.documentElement };
     + '.ig-letter{background:url("assets/notebook.webp") center/contain no-repeat !important;box-shadow:none !important}'
     + '.ig-letter > i{display:none !important}';
   document.head.appendChild(css);
+})();
+</script>
+<style id="only-book">
+/* 只留中间那个蓝本子：别的物件全部不显示 */
+.props .slot:not(.letter), .props-fg .slot:not(.letter) { display: none !important; }
+/* 人机标语不要 */
+.tap-hint, .free-hint { display: none !important; }
+/* 灯往桌面中间挪一点，光锥落在本子上 */
+.lamp-cone { transform: translateX(9%) !important; }
+.lamp-pool { transform: translateX(6%) !important; }
+</style>
+<script id="drag-turn">
+/* 鼠标/手指往左拖 = 转头看向圣诞树 */
+(() => {
+  let sx = 0, sy = 0, down = false, moved = false;
+  const stage = document.querySelector('.stage') || document.body;
+  stage.addEventListener('pointerdown', (e) => { down = true; moved = false; sx = e.clientX; sy = e.clientY; }, { passive: true });
+  stage.addEventListener('pointermove', (e) => {
+    if (!down) return;
+    if (Math.abs(e.clientX - sx) > 10 || Math.abs(e.clientY - sy) > 10) moved = true;
+    if (e.clientX - sx < -110 && moved) { down = false; location.href = './tree/'; }
+  }, { passive: true });
+  stage.addEventListener('pointerup', () => { down = false; }, { passive: true });
 })();
 </script>
 </body>
