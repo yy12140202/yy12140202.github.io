@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 336" width="264" height="336">
+  <defs>
+    <linearGradient id="mug" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#a99b8a"/>
+      <stop offset="0.45" stop-color="#857666"/>
+      <stop offset="1" stop-color="#5b4d41"/>
+    </linearGradient>
+    <radialGradient id="inside" cx="0.45" cy="0.4" r="0.65">
+      <stop offset="0" stop-color="#5a4432"/>
+      <stop offset="0.7" stop-color="#33231a"/>
+      <stop offset="1" stop-color="#241811"/>
+    </radialGradient>
+    <filter id="b6" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="b14" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+
+  <!-- 投影 -->
+  <ellipse cx="132" cy="300" rx="112" ry="30" fill="#000" opacity="0.5" filter="url(#b14)"/>
+
+  <!-- 杯身（俯视略倾） -->
+  <path d="M28 86 a104 34 0 0 0 208 0 l0 176 a104 36 0 0 1 -208 0 Z" fill="url(#mug)"/>
+
+  <!-- 杯口 -->
+  <ellipse cx="132" cy="88" rx="104" ry="34" fill="#9c8d7c"/>
+  <ellipse cx="132" cy="88" rx="92" ry="27" fill="url(#inside)"/>
+  <!-- 杯口内沿的亮圈 -->
+  <ellipse cx="132" cy="88" rx="98" ry="30" fill="none" stroke="#fff0d8" stroke-opacity="0.35" stroke-width="3" filter="url(#b6)"/>
+
+  <!-- 杯身上的受光 -->
+  <path d="M36 100 a100 32 0 0 0 40 22 l0 150 a80 30 0 0 1 -40 -22 Z" fill="#fff0d8" opacity="0.18" filter="url(#b14)"/>
+
+  <!-- 把手 -->
+  <path d="M232 150 a44 44 0 0 1 0 96" fill="none" stroke="url(#mug)" stroke-width="18" stroke-linecap="round"/>
+  <path d="M236 156 a38 38 0 0 1 0 84" fill="none" stroke="#fff0d8" stroke-opacity="0.14" stroke-width="4" filter="url(#b6)"/>
+</svg>

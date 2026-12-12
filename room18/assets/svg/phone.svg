@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 384" width="104" height="384">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0" stop-color="#2a2420"/>
+      <stop offset="0.25" stop-color="#14100e"/>
+      <stop offset="0.8" stop-color="#0d0a09"/>
+      <stop offset="1" stop-color="#1d1714"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#0b0908"/>
+      <stop offset="0.45" stop-color="#100c0a"/>
+      <stop offset="0.62" stop-color="#1a1310"/>
+      <stop offset="1" stop-color="#0a0807"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe3b8" stop-opacity="0.16"/>
+      <stop offset="0.4" stop-color="#ffd9a8" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#ffd9a8" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="b3" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="b6" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+
+  <!-- 落在桌面上的软影 -->
+  <rect x="10" y="10" width="96" height="378" rx="16" fill="#000" opacity="0.45" filter="url(#b6)"/>
+
+  <!-- 机身 -->
+  <rect x="2" y="3" width="100" height="378" rx="15" fill="url(#body)"/>
+  <!-- 左边框的金属反光 -->
+  <rect x="3" y="6" width="3" height="372" rx="1.5" fill="#ffd6a4" opacity="0.22" filter="url(#b3)"/>
+  <!-- 顶端的一点高光 -->
+  <path d="M20 4 q32 -4 64 0" fill="none" stroke="#ffd9ac" stroke-opacity="0.20" stroke-width="2.5" filter="url(#b3)"/>
+
+  <!-- 屏幕 -->
+  <rect x="9" y="10" width="86" height="362" rx="10" fill="url(#screen)"/>
+  <!-- 屏幕上的斜向反光 -->
+  <path d="M11 300 L97 90 L97 200 L11 372 Z" fill="url(#sheen)"/>
+  <!-- 前置摄像头 -->
+  <circle cx="52" cy="17" r="4" fill="#080706"/>
+  <circle cx="52" cy="16.4" r="1.5" fill="#3a2a20" opacity="0.8"/>
+  <!-- 底部提示条 -->
+  <rect x="36" y="364" width="32" height="3" rx="1.5" fill="#4a382c" opacity="0.7"/>
+
+  <!-- 侧键 -->
+  <rect x="101" y="76" width="2.5" height="26" rx="1.2" fill="#3a2c23"/>
+  <rect x="101" y="112" width="2.5" height="34" rx="1.2" fill="#3a2c23"/>
+  <rect x="0.5" y="92" width="2.5" height="18" rx="1.2" fill="#332720"/>
+
+  <!-- 右下角被台灯压出的一点点暖 -->
+  <path d="M9 372 q43 12 86 0 l0 -10 q-43 10 -86 0 Z" fill="#ffb877" opacity="0.10" filter="url(#b6)"/>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" width="120" height="84">
+  <defs>
+    <linearGradient id="band" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#d9cdbd"/>
+      <stop offset="0.45" stop-color="#b4a495"/>
+      <stop offset="1" stop-color="#8a7a6c"/>
+    </linearGradient>
+    <linearGradient id="cup" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#e8dccb"/>
+      <stop offset="0.5" stop-color="#c3b3a1"/>
+      <stop offset="1" stop-color="#8f7f70"/>
+    </linearGradient>
+    <filter id="b3" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="b8" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+  </defs>
+
+  <!-- 投影 -->
+  <ellipse cx="60" cy="78" rx="52" ry="10" fill="#000" opacity="0.5" filter="url(#b8)"/>
+
+  <!-- 头梁 -->
+  <path d="M14 54 a46 46 0 0 1 92 0" fill="none" stroke="url(#band)" stroke-width="11" stroke-linecap="round"/>
+  <path d="M18 50 a42 42 0 0 1 84 0" fill="none" stroke="#fff0d6" stroke-opacity="0.30" stroke-width="3" filter="url(#b3)"/>
+
+  <!-- 左耳罩 -->
+  <ellipse cx="20" cy="58" rx="13" ry="19" fill="url(#cup)"/>
+  <ellipse cx="18" cy="54" rx="9" ry="14" fill="#a4917f"/>
+  <ellipse cx="17" cy="51" rx="6" ry="9" fill="#8d7b6b"/>
+  <path d="M10 48 a13 19 0 0 0 0 20" fill="none" stroke="#fff0d6" stroke-opacity="0.30" stroke-width="2.5" filter="url(#b3)"/>
+
+  <!-- 右耳罩 -->
+  <ellipse cx="100" cy="58" rx="13" ry="19" fill="url(#cup)"/>
+  <ellipse cx="102" cy="54" rx="9" ry="14" fill="#a4917f"/>
+  <ellipse cx="103" cy="51" rx="6" ry="9" fill="#8d7b6b"/>
+
+  <!-- 头梁上的暖光 -->
+  <path d="M26 30 a40 40 0 0 1 20 -12" fill="none" stroke="#ffd9a8" stroke-opacity="0.35" stroke-width="3" filter="url(#b3)"/>
+</svg>

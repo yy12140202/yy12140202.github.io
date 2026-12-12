@@ -1,0 +1,20 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>素材试片</title>
+<style>
+  html,body{margin:0;background:#171310;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{display:flex;gap:0;flex-wrap:wrap;align-items:flex-start}
+  .card{position:relative;padding:26px 30px 26px;box-sizing:border-box;display:flex;align-items:flex-end;justify-content:center}
+  .dark{background:radial-gradient(120% 100% at 30% 20%,#241c15,#0f0d0b 70%)}
+  .lit{background:radial-gradient(95% 85% at 24% 16%,#4c3823,#1d160f 78%)}
+  .paper{background:#efe3ca}
+  img{display:block}
+  .lab{position:absolute;left:12px;top:10px;font-size:11px;color:#ffd9a0;opacity:.55;letter-spacing:.12em}
+  .lab.d{color:#6b4a30}
+</style>
+<div class="wrap">
+  <div class="card dark"><span class="lab">灭着 · 暗房</span><img src="lamp-off.png" height="330"></div>
+  <div class="card dark"><span class="lab">亮着 · 暗房</span><img src="lamp-on.png" height="330"></div>
+  <div class="card lit"><span class="lab">亮着 · 灯下</span><img src="lamp-on.png" height="330"></div>
+  <div class="card paper"><span class="lab d">亮着 · 浅底</span><img src="lamp-on.png" height="330"></div>
+</div>

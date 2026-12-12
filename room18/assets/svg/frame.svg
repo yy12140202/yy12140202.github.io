@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 244" width="192" height="244">
+  <defs>
+    <linearGradient id="wood" x1="0.1" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#6a4c33"/>
+      <stop offset="0.4" stop-color="#4e3723"/>
+      <stop offset="1" stop-color="#332216"/>
+    </linearGradient>
+    <linearGradient id="inner" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#2b201a"/>
+      <stop offset="1" stop-color="#181210"/>
+    </linearGradient>
+    <filter id="b4" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="b9" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+
+  <!-- 投影 -->
+  <rect x="10" y="12" width="180" height="228" rx="6" fill="#000" opacity="0.5" filter="url(#b9)"/>
+
+  <!-- 木框 -->
+  <rect x="3" y="4" width="186" height="234" rx="5" fill="url(#wood)"/>
+  <!-- 框内沿的亮边 -->
+  <rect x="3" y="4" width="180" height="4" rx="2" fill="#ffd9a8" opacity="0.30" filter="url(#b4)"/>
+  <rect x="4" y="6" width="4" height="228" rx="2" fill="#ffd0a0" opacity="0.18" filter="url(#b4)"/>
+
+  <!-- 内框（照片的位置，先用暗的） -->
+  <rect x="23" y="24" width="146" height="194" fill="url(#inner)"/>
+  <!-- 照片位置的极淡反光，说明那里还空着 -->
+  <rect x="23" y="24" width="146" height="194" fill="none" stroke="#ffd0a0" stroke-opacity="0.10" stroke-width="1.5"/>
+  <path d="M25 200 L165 40" stroke="#ffd9a8" stroke-opacity="0.05" stroke-width="26" filter="url(#b9)"/>
+
+  <!-- 框内下沿的阴影 -->
+  <rect x="23" y="206" width="146" height="12" fill="#000" opacity="0.45" filter="url(#b4)"/>
+</svg>

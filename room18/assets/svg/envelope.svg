@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 160" width="248" height="160">
+  <defs>
+    <linearGradient id="paper" x1="0.1" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#f3e3c4"/>
+      <stop offset="0.45" stop-color="#e3cda4"/>
+      <stop offset="1" stop-color="#c6a87e"/>
+    </linearGradient>
+    <linearGradient id="flap" x1="0.2" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#f6e8cb"/>
+      <stop offset="0.6" stop-color="#dcc39a"/>
+      <stop offset="1" stop-color="#dcc49a"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6e4" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#c9ae83" stop-opacity="0.25"/>
+    </linearGradient>
+    <filter id="b4" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="b9" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+
+  <!-- 桌面投影 -->
+  <path d="M12 34 q112 -18 224 0 l0 104 q-112 20 -224 0 Z" fill="#000" opacity="0.5" filter="url(#b9)"/>
+
+  <!-- 信封主体 -->
+  <path d="M4 26 q120 -16 240 0 l0 106 q-120 18 -240 0 Z" fill="url(#paper)"/>
+
+  <!-- 上沿受光 -->
+  <path d="M4 26 q120 -16 240 0" fill="none" stroke="url(#edge)" stroke-width="3"/>
+
+  <!-- 三角封盖 -->
+  <path d="M4 27 L124 96 L244 27" fill="url(#flap)"/>
+  <path d="M4 27 L124 96 L244 27" fill="none" stroke="#b99970" stroke-opacity="0.20" stroke-width="1.6"/>
+  <!-- 封盖压在纸面上的那道淡影 -->
+  <path d="M4 30 L124 99 L244 30" fill="none" stroke="#a8834f" stroke-opacity="0.28" stroke-width="2.5" filter="url(#b4)"/>
+  <!-- 折角处的一点亮 -->
+  <circle cx="124" cy="96" r="6" fill="#fff6e2" opacity="0.35" filter="url(#b4)"/>
+
+  <!-- 信封下沿的厚度 -->
+  <path d="M4 132 q120 18 240 0 l0 5 q-120 18 -240 0 Z" fill="#b99a6f" opacity="0.55"/>
+  <!-- 左侧一点暖光（台灯在外侧） -->
+  <path d="M4 26 v106" stroke="#ffd9a0" stroke-opacity="0.22" stroke-width="4" filter="url(#b4)"/>
+</svg>

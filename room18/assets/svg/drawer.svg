@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 232" width="344" height="232">
+  <defs>
+    <linearGradient id="front" x1="0.1" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#5b412c"/>
+      <stop offset="0.35" stop-color="#46311f"/>
+      <stop offset="0.75" stop-color="#38261a"/>
+      <stop offset="1" stop-color="#432e20"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#6d4e35"/>
+      <stop offset="1" stop-color="#4a3323"/>
+    </linearGradient>
+    <linearGradient id="handle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8c088"/>
+      <stop offset="0.5" stop-color="#bb8f56"/>
+      <stop offset="1" stop-color="#8a6337"/>
+    </linearGradient>
+    <filter id="b5" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="b10" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+  </defs>
+
+  <!-- 投影 -->
+  <path d="M10 46 q172 -16 328 0 l0 178 q-166 18 -328 0 Z" fill="#000" opacity="0.5" filter="url(#b10)"/>
+
+  <!-- 抽屉口的暗缝 -->
+  <rect x="4" y="28" width="336" height="196" rx="6" fill="#120c08"/>
+  <!-- 抽屉面板 -->
+  <rect x="8" y="34" width="328" height="184" rx="5" fill="url(#front)"/>
+  <!-- 面板上沿的受光 -->
+  <rect x="10" y="35" width="324" height="4" rx="2" fill="url(#top)"/>
+  <rect x="10" y="37" width="324" height="2" fill="#ffd9a6" opacity="0.22" filter="url(#b5)"/>
+  <!-- 面板下沿的阴影 -->
+  <rect x="8" y="208" width="328" height="10" fill="#0c0906" opacity="0.55" filter="url(#b5)"/>
+
+  <!-- 木纹 -->
+  <g stroke="#2a1c12" stroke-opacity="0.18" stroke-width="1.4" fill="none">
+    <path d="M22 62 q150 8 300 -4"/>
+    <path d="M18 96 q160 10 306 -6"/>
+    <path d="M20 132 q150 12 302 -4"/>
+    <path d="M22 168 q158 10 300 -6"/>
+    <path d="M24 192 q150 8 296 -4"/>
+  </g>
+
+  <!-- 拉手底盘 -->
+  <rect x="150" y="106" width="44" height="20" rx="7" fill="#2c1e14"/>
+  <!-- 铜拉手 -->
+  <rect x="156" y="106" width="32" height="11" rx="5" fill="url(#handle)"/>
+  <rect x="158" y="107" width="28" height="3.5" rx="1.8" fill="#ffe3b8" opacity="0.55"/>
+  <!-- 拉手在下方的反光 -->
+  <ellipse cx="172" cy="124" rx="26" ry="6" fill="#ffbe86" opacity="0.16" filter="url(#b5)"/>
+
+  <!-- 左侧靠灯，压一道暖光 -->
+  <rect x="8" y="34" width="16" height="184" fill="#ffcf97" opacity="0.10" filter="url(#b10)"/>
+</svg>

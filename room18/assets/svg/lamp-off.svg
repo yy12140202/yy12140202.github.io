@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 832" width="300" height="832">
+  <defs>
+    <linearGradient id="shade" x1="0.12" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#33251b"/>
+      <stop offset="0.30" stop-color="#1f1711"/>
+      <stop offset="0.72" stop-color="#17100c"/>
+      <stop offset="1" stop-color="#241a13"/>
+    </linearGradient>
+    <linearGradient id="shadeIn" x1="0.2" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#5e432c" stop-opacity="0.35"/>
+      <stop offset="0.5" stop-color="#3a2a1c" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#241a12" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="mouthOff" cx="0.5" cy="0.42" r="0.6">
+      <stop offset="0" stop-color="#1a1310"/>
+      <stop offset="0.55" stop-color="#120d0a"/>
+      <stop offset="1" stop-color="#0d0906"/>
+    </radialGradient>
+    <linearGradient id="pole" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#43301f"/>
+      <stop offset="0.30" stop-color="#1e1611"/>
+      <stop offset="0.72" stop-color="#150f0a"/>
+      <stop offset="1" stop-color="#2f2015"/>
+    </linearGradient>
+    <linearGradient id="base" x1="0.1" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#33251a"/>
+      <stop offset="0.55" stop-color="#191210"/>
+      <stop offset="1" stop-color="#0e0a07"/>
+    </linearGradient>
+    <filter id="b6" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="b12" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12"/></filter>
+  </defs>
+
+  <!-- 底座 -->
+  <ellipse cx="150" cy="806" rx="104" ry="26" fill="#0b0806" opacity="0.55" filter="url(#b12)"/>
+  <path d="M46 804 a104 28 0 0 1 208 0 a104 28 0 0 1 -208 0Z" fill="url(#base)"/>
+  <ellipse cx="150" cy="797" rx="92" ry="20" fill="#291c14"/>
+
+  <!-- 灯杆 -->
+  <rect x="137" y="236" width="26" height="566" rx="13" fill="url(#pole)"/>
+  <rect x="140" y="240" width="5" height="556" rx="2.5" fill="#ffd0a0" opacity="0.07"/>
+  <rect x="157" y="240" width="3" height="556" rx="1.5" fill="#000" opacity="0.35"/>
+
+  <!-- 灯罩 -->
+  <path d="M78 26 q72 -14 144 0 l40 214 q-112 26 -224 0 Z" fill="url(#shade)"/>
+  <path d="M78 26 q72 -14 144 0 l40 214 q-112 26 -224 0 Z" fill="url(#shadeIn)"/>
+  <!-- 只有一点点环境光，勾出轮廓 -->
+  <path d="M78 26 q72 -14 144 0" fill="none" stroke="#ffd7a6" stroke-opacity="0.10" stroke-width="4" filter="url(#b6)"/>
+  <path d="M78 26 l-40 214" fill="none" stroke="#ffcb92" stroke-opacity="0.08" stroke-width="5" filter="url(#b6)"/>
+
+  <!-- 灭着的罩口：暗腔 + 一圈极弱的反光 -->
+  <ellipse cx="150" cy="240" rx="122" ry="26" fill="url(#mouthOff)"/>
+  <path d="M38 240 q112 26 224 0" fill="none" stroke="#6b4d33" stroke-opacity="0.22" stroke-width="4" filter="url(#b6)"/>
+  <path d="M40 234 q110 22 220 0" fill="none" stroke="#0d0906" stroke-opacity="0.7" stroke-width="3"/>
+</svg>
