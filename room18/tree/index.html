@@ -75,6 +75,20 @@ function tick() {
 }
 tick();
 
+/* 点一下树 = 进照片 */
+(() => {
+  const el = renderer.domElement;
+  let sx = 0, sy = 0, down = false;
+  el.style.cursor = 'pointer';
+  el.addEventListener('pointerdown', (e) => { down = true; sx = e.clientX; sy = e.clientY; });
+  el.addEventListener('pointerup', (e) => {
+    if (!down) return;
+    down = false;
+    if (Math.hypot(e.clientX - sx, e.clientY - sy) < 14) location.href = '../nebula/';
+  });
+  el.addEventListener('pointercancel', () => { down = false; });
+})();
+
 addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
