@@ -2244,13 +2244,15 @@ window.__room = { CONFIG, LAYOUT, ACT, root: document.documentElement };
 </script>
 <style id="only-book">
 /* 只留中间那个蓝本子：别的物件全部不显示 */
-.props .slot:not(.letter), .props-fg .slot:not(.letter) { display: none !important; }
+.props .slot:not(.letter), .props-fg .slot:not(.letter) { pointer-events: none !important; }
+.slot.letter { pointer-events: auto !important; }
 /* 人机标语不要 */
 .tap-hint, .free-hint { display: none !important; }
-.note, .traces, .cable, .wallshots, .stain { display: none !important; }
+.wallshots { display: none !important; }
 /* 灯往桌面中间挪一点，光锥落在本子上 */
 .lamp-cone { transform: translateX(9%) !important; }
 .lamp-pool { transform: translateX(6%) !important; }
+.slot.lamp { transform: translateX(6%) !important; }
 </style>
 <script id="drag-turn">
 /* 鼠标/手指往左拖 = 转头看向圣诞树 */
@@ -2265,6 +2267,10 @@ window.__room = { CONFIG, LAYOUT, ACT, root: document.documentElement };
   }, { passive: true });
   stage.addEventListener('pointerup', () => { down = false; }, { passive: true });
 })();
+</script>
+<button id="view2" type="button" style="position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99999;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,214,160,.4);background:rgba(28,20,14,.72);color:#f3e2c4;font:16px/1 system-ui,sans-serif;backdrop-filter:blur(8px);cursor:pointer">2</button>
+<script>
+document.getElementById('view2').addEventListener('click', () => { location.href = './tree/'; });
 </script>
 </body>
 </html>
