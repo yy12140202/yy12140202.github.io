@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>圣诞树预览</title>
+<style>
+  html,body{margin:0;height:100%;background:#07070a;overflow:hidden}
+  canvas{display:block;width:100vw;height:100vh}
+</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from './three.module.js';
+import { createTree } from './tree.js';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x07070a);
+scene.fog = new THREE.FogExp2(0x080810, 0.055);
+
+const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.05, 60);
+camera.position.set(0.0, 1.75, 6.1);
+camera.lookAt(0, 1.45, 0);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+/* 暗房间：一个地面、一堵后墙 */
+const floor = new THREE.Mesh(
+  new THREE.PlaneGeometry(24, 24),
+  new THREE.MeshStandardMaterial({ color: 0x3a2a20, roughness: 0.95 })
+);
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+const wall = new THREE.Mesh(
+  new THREE.PlaneGeometry(20, 10),
+  new THREE.MeshStandardMaterial({ color: 0x2a2320, roughness: 1 })
+);
+wall.position.set(0, 5, -5.2);
+wall.receiveShadow = true;
+scene.add(wall);
+
+const tree = createTree();
+tree.position.y = 0;
+scene.add(tree);
+
+/* 灯：树顶一盏暖光 + 环境极暗 */
+scene.add(new THREE.AmbientLight(0x2a2230, 0.55));
+const key = new THREE.PointLight(0xffbe78, 26, 14, 2.1);
+key.position.set(0.4, 2.6, 1.5);
+key.castShadow = true;
+key.shadow.mapSize.set(1024, 1024);
+scene.add(key);
+
+const rim = new THREE.PointLight(0xff8a4a, 8, 10, 2.2);
+rim.position.set(-1.8, 0.9, 1.2);
+scene.add(rim);
+
+const clock = new THREE.Clock();
+function tick() {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  tree.userData.update(dt);
+  camera.position.x = Math.sin(performance.now() * 0.00013) * 0.25;
+  camera.lookAt(0, 1.45, 0);
+  renderer.render(scene, camera);
+  requestAnimationFrame(tick);
+}
+tick();
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>
