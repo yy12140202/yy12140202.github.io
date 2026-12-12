@@ -42,7 +42,15 @@ export function createTree() {
   trunk.castShadow = true;
   group.add(trunk);
 
-  const N = 9;
+  /* 连续的内芯：从底到顶一整根暗锥，层次之间永远不会透出背景 */
+  const core = new THREE.Mesh(
+    new THREE.ConeGeometry(0.62, 2.28, 14, 1),
+    new THREE.MeshStandardMaterial({ color: 0x030704, roughness: 1 })
+  );
+  core.position.y = 1.62;
+  group.add(core);
+
+  const N = 15;
   const rings = [];
   for (let i = 0; i < N; i++) {
     const t = i / (N - 1);
@@ -51,7 +59,7 @@ export function createTree() {
 
   for (let i = 0; i < N; i++) {
     const ring = rings[i];
-    const h = 0.55 * (1 - ring.t * 0.5);
+    const h = 1.05 * (1 - ring.t * 0.28);
     const back = new THREE.Mesh(
       new THREE.ConeGeometry(ring.r * 0.6, h, 12, 1),
       new THREE.MeshStandardMaterial({
