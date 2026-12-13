@@ -1274,6 +1274,9 @@ body[data-drawer="1"] .slot[data-key="drawer"]{
 #read-scroll .letter-body p.ln-to{ text-indent:0; margin-bottom:1.4em; letter-spacing:.04em; }
 #read-scroll .letter-body p.ln-sign{ text-indent:0; text-align:right; margin-top:1.8em; letter-spacing:.04em; }
 </style>
+<style id="view2-hide">
+body[data-act="2"] #view2{ display:none !important; }
+</style>
 </head>
 
 <body data-act="1">
@@ -2282,11 +2285,15 @@ window.__room = { CONFIG, LAYOUT, ACT, root: document.documentElement };
 (() => {
   let sx = 0, sy = 0, down = false, moved = false;
   const stage = document.querySelector('.stage') || document.body;
-  stage.addEventListener('pointerdown', (e) => { down = true; moved = false; sx = e.clientX; sy = e.clientY; }, { passive: true });
+  stage.addEventListener('pointerdown', (e) => {
+    if (document.body.dataset.act === '2' || e.target.closest('#read')) { down = false; return; }
+    down = true; moved = false; sx = e.clientX; sy = e.clientY;
+  }, { passive: true });
   stage.addEventListener('pointermove', (e) => {
     if (!down) return;
     if (Math.abs(e.clientX - sx) > 10 || Math.abs(e.clientY - sy) > 10) moved = true;
-    if (e.clientX - sx < -110 && moved) { down = false; location.href = './tree/'; }
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (dx < -140 && Math.abs(dx) > Math.abs(dy) * 2.2) { down = false; location.href = './tree/'; }
   }, { passive: true });
   stage.addEventListener('pointerup', () => { down = false; }, { passive: true });
 })();
