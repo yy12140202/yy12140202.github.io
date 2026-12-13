@@ -59,7 +59,7 @@ export function createTree() {
 
   for (let i = 0; i < N; i++) {
     const ring = rings[i];
-    const h = 1.05 * (1 - ring.t * 0.28);
+    const h = Math.min(1.05 * (1 - ring.t * 0.28), ring.r * 2.0 + 0.06);
     const back = new THREE.Mesh(
       new THREE.ConeGeometry(ring.r * 0.6, h, 12, 1),
       new THREE.MeshStandardMaterial({
