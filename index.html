@@ -38,6 +38,10 @@
 body:has(.gate) canvas { pointer-events:none !important; }
 body:has(.gate) #root > div > canvas { visibility:hidden !important; }
 </style>
+<script id="gate-reset">
+/* 每次打开都从口令页开始，避免浏览器恢复上次的"已解锁+在房间里"状态 */
+try { sessionStorage.removeItem('skyhome.unlocked'); } catch (e) {}
+</script>
 </head>
   <body>
     <div id="root"><div id="boot">正在把云搬过来…</div></div>
