@@ -2274,13 +2274,14 @@ document.getElementById('view2').addEventListener('click', () => { location.href
 </script>
 <style id="lampfix-css">
 .slot.lamp, .lamp-cone, .lamp-halo, .lamp-fog { display: none !important; }
-#lampfix { position: absolute; left: 0.5%; top: 3%; width: 29%; height: 50%; z-index: 33; pointer-events: none;
+#lampfix { position: absolute; left: 5%; top: 4%; width: 23%; height: 47%; z-index: 33; pointer-events: none;
   background: url("assets/lamp-on.webp") center bottom / contain no-repeat;
   filter: drop-shadow(0 0 22px rgba(255,198,128,.42)); }
-#lampcone { position: absolute; left: 12%; top: 15%; width: 62%; height: 39%; z-index: 32; pointer-events: none;
-  background: linear-gradient(180deg, rgba(255,232,188,.62) 0%, rgba(255,206,150,.18) 62%, rgba(255,190,130,0) 100%);
-  clip-path: polygon(10% 0%, 34% 0%, 96% 100%, 6% 100%);
-  filter: blur(16px); mix-blend-mode: screen; }
+#lampcone { position: absolute; left: 4%; top: 12%; width: 54%; height: 44%; z-index: 32; pointer-events: none;
+  background:
+    radial-gradient(60% 42% at 46% 100%, rgba(255,214,160,.5) 0%, rgba(255,198,140,.22) 42%, rgba(255,190,130,0) 74%),
+    radial-gradient(38% 60% at 20% 62%, rgba(255,226,180,.34) 0%, rgba(255,206,150,.10) 48%, rgba(255,190,130,0) 76%);
+  filter: blur(20px); mix-blend-mode: screen; }
 </style>
 <script id="lampfix">
 (() => {
