@@ -2362,5 +2362,35 @@ document.getElementById('view2').addEventListener('click', () => { location.href
           <p class="ln-sign">歪歪小屋管理员</p>
         
 </div>
+<script id="read-scroll-js">
+(() => {
+  const bind = () => {
+    const box = document.getElementById('read-scroll');
+    if (!box || box.dataset.bound) return;
+    box.dataset.bound = '1';
+    let sy = 0, start = 0, dragging = false;
+    box.addEventListener('touchstart', (e) => {
+      dragging = true; sy = e.touches[0].clientY; start = box.scrollTop;
+    }, { passive: true });
+    box.addEventListener('touchmove', (e) => {
+      if (!dragging) return;
+      const dy = e.touches[0].clientY - sy;
+      box.scrollTop = start - dy;
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false });
+    box.addEventListener('touchend', () => { dragging = false; }, { passive: true });
+  };
+  const boot = () => {
+    bind();
+    setInterval(bind, 500);
+    document.addEventListener('click', () => setTimeout(bind, 120), true);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+<style id="read-touch">
+#read, #read-sheet, #read-scroll, #read-scroll .letter-body, body[data-act="2"] .stage { touch-action: pan-y !important; }
+html, body { overscroll-behavior: none; }
+</style>
 </body>
 </html>
