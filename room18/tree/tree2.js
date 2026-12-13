@@ -50,7 +50,7 @@ export function createTree() {
   core.position.y = 1.42;
   group.add(core);
 
-  const N = 15;
+  const N = 13;
   const rings = [];
   for (let i = 0; i < N; i++) {
     const t = i / (N - 1);
