@@ -1313,7 +1313,16 @@ body[data-drawer="1"] .slot[data-key="drawer"]{
     <div class="read" id="read">
       <div class="read-backdrop"></div>
       <div class="read-sheet" id="read-sheet">
-        <div class="read-scroll" id="read-scroll"></div>
+        <div class="read-scroll" id="read-scroll"><div class="letter-body">
+          <p>十八岁快乐。</p>
+          <p>十八岁，像是春日里一场缓慢的花事。</p>
+          <p>愿你往后的日子，有闲情看花，有心境听雨，有足够的从容去感受生活本来的模样。</p>
+          <p>不必事事圆满，也不必时时欢喜。愿你在漫长的岁月里，始终保有自己的温度与趣味。</p>
+          <p>希望你一直保有自己的温柔与从容，不必为了迎合谁而改变，也不必因为别人的步伐而着急。可以有自己的坚持，也可以偶尔任性；可以尽情奔赴喜欢的事物，也可以在疲惫的时候安心停下来。</p>
+          <p>愿你常沐阳光，常闻花香，在寻常的日子里也能发现生活的诗意。愿你有看遍山海的勇气，也有享受一隅安宁的闲适。</p>
+          <p>不必急着长大，也不必急着成为多么了不起的人。只希望你在往后的岁月里，始终自在、丰盈，忠于自己的内心。</p>
+          <p>愿十八岁的你，心有所向，行有所从容。往后的日子里，既能坦然面对生活的起伏，也能始终保有对细微美好的感知。愿你按照自己的节奏生长，不被定义，也不被辜负。</p>
+        </div></div>
       </div>
       <div class="read-more" id="read-more">往下滑</div>
       <button class="read-next" id="read-next" type="button">读完了</button>
@@ -2302,38 +2311,38 @@ document.getElementById('view2').addEventListener('click', () => { location.href
 .letter-body { padding: 8% 9%; color: #4a3a2c; font-size: 15px; line-height: 2.05; letter-spacing: .04em; }
 .letter-body p { margin: 0 0 .9em; text-indent: 0; }
 </style>
-<script id="letter-fill">
+
+<script id="letter-guard">
 (() => {
-  const TEXT = [
-      '十八岁快乐。
-
-十八岁，像是春日里一场缓慢的花事。
-
-愿你往后的日子，有闲情看花，有心境听雨，有足够的从容去感受生活本来的模样。
-
-不必事事圆满，也不必时时欢喜。愿你在漫长的岁月里，始终保有自己的温度与趣味。
-
-希望你一直保有自己的温柔与从容，不必为了迎合谁而改变，也不必因为别人的步伐而着急。可以有自己的坚持，也可以偶尔任性；可以尽情奔赴喜欢的事物，也可以在疲惫的时候安心停下来。
-
-愿你常沐阳光，常闻花香，在寻常的日子里也能发现生活的诗意。愿你有看遍山海的勇气，也有享受一隅安宁的闲适。
-
-不必急着长大，也不必急着成为多么了不起的人。只希望你在往后的岁月里，始终自在、丰盈，忠于自己的内心。
-
-愿十八岁的你，心有所向，行有所从容。往后的日子里，既能坦然面对生活的起伏，也能始终保有对细微美好的感知。愿你按照自己的节奏生长，不被定义，也不被辜负。'
-  ].join('\n');
-  const fill = () => {
-    const box = document.querySelector('#read-scroll .read-paper') || document.querySelector('.read-paper') || document.querySelector('#read-scroll');
-    if (!box || box.dataset.filled) return;
-    const html = TEXT.split('\n').filter(l => l.trim()).map(l => '<p>' + l.trim() + '</p>').join('');
-    box.innerHTML = '<div class="letter-body">' + html + '</div>';
-    box.dataset.filled = '1';
+  const paint = () => {
+    const box = document.getElementById('read-scroll');
+    if (!box) return;
+    if (box.textContent.indexOf('十八岁') >= 0) return;
+    const src = document.getElementById('letter-src');
+    if (!src) return;
+    box.innerHTML = src.innerHTML;
   };
-  const io = new MutationObserver(() => {
-    if (document.body.dataset.act === '2') setTimeout(fill, 30);
-  });
-  io.observe(document.body, { attributes: true, attributeFilter: ['data-act'] });
-  if (document.body.dataset.act === '2') fill();
+  const start = () => {
+    const box = document.getElementById('read-scroll');
+    if (!box) return;
+    paint();
+    new MutationObserver(() => paint())
+      .observe(box, { childList: true, subtree: true, characterData: true });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 })();
 </script>
+<div id="letter-src" style="display:none"><div class="letter-body">
+          <p>十八岁快乐。</p>
+          <p>十八岁，像是春日里一场缓慢的花事。</p>
+          <p>愿你往后的日子，有闲情看花，有心境听雨，有足够的从容去感受生活本来的模样。</p>
+          <p>不必事事圆满，也不必时时欢喜。愿你在漫长的岁月里，始终保有自己的温度与趣味。</p>
+          <p>希望你一直保有自己的温柔与从容，不必为了迎合谁而改变，也不必因为别人的步伐而着急。可以有自己的坚持，也可以偶尔任性；可以尽情奔赴喜欢的事物，也可以在疲惫的时候安心停下来。</p>
+          <p>愿你常沐阳光，常闻花香，在寻常的日子里也能发现生活的诗意。愿你有看遍山海的勇气，也有享受一隅安宁的闲适。</p>
+          <p>不必急着长大，也不必急着成为多么了不起的人。只希望你在往后的岁月里，始终自在、丰盈，忠于自己的内心。</p>
+          <p>愿十八岁的你，心有所向，行有所从容。往后的日子里，既能坦然面对生活的起伏，也能始终保有对细微美好的感知。愿你按照自己的节奏生长，不被定义，也不被辜负。</p>
+        
+</div>
 </body>
 </html>
