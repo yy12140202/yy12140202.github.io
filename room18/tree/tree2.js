@@ -44,10 +44,10 @@ export function createTree() {
 
   /* 连续的内芯：从底到顶一整根暗锥，层次之间永远不会透出背景 */
   const core = new THREE.Mesh(
-    new THREE.ConeGeometry(0.62, 2.28, 14, 1),
+    new THREE.ConeGeometry(0.6, 1.95, 14, 1),
     new THREE.MeshStandardMaterial({ color: 0x030704, roughness: 1 })
   );
-  core.position.y = 1.62;
+  core.position.y = 1.42;
   group.add(core);
 
   const N = 15;
