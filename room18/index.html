@@ -2392,5 +2392,17 @@ document.getElementById('view2').addEventListener('click', () => { location.href
 #read, #read-sheet, #read-scroll, #read-scroll .letter-body, body[data-act="2"] .stage { touch-action: pan-y !important; }
 html, body { overscroll-behavior: none; }
 </style>
+<audio id="bgm3" src="/audio/01.mp3" loop preload="auto" style="display:none"></audio>
+<script id="bgm3-start">
+(() => {
+  const a = document.getElementById('bgm3');
+  if (!a) return;
+  a.volume = 0.32;
+  const go = () => { a.play().catch(() => {}); };
+  window.addEventListener('pointerdown', go, { once: true });
+  window.addEventListener('touchstart', go, { once: true });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) go(); });
+})();
+</script>
 </body>
 </html>
